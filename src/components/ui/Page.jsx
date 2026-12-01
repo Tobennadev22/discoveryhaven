@@ -13,7 +13,7 @@ import { cn } from "../../lib/utils";
 //   yellow     full-colour band, ink text
 //   turquoise  full-colour band, ink text
 export const TONES = {
-  ink: "bg-ink text-white",
+  ink: "bg-ink doodle-bg text-white",
   panel: "bg-panel text-white",
   yellow: "bg-yellow text-ink",
   turquoise: "bg-turquoise text-ink",

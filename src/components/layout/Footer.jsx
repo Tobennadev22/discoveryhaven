@@ -35,7 +35,7 @@ function FooterList({ title, links }) {
 
 export function Footer() {
   return (
-    <footer className="border-t-8 border-yellow bg-ink text-white">
+    <footer className="doodle-bg border-t-8 border-yellow bg-ink text-white">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8 lg:pt-24">
         <div className="flex flex-col gap-8 border-b border-white/10 pb-14 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl font-cherry text-h2 text-white">
