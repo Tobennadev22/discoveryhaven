@@ -1,574 +1,144 @@
-import { Link } from "react-router-dom";
-import { FileText, ArrowRight } from "lucide-react";
-import { Button, ButtonLink } from "../components/ui/Button";
-import { IMPACT_METRICS } from "../data/content";
-import { SectionLabel } from "../components/ui/SectionLabel";
-import {
-  motion,
-  fadeUp,
-  stagger,
-  scaleIn,
-  useViewport,
-} from "../components/ui/Motion";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "../components/ui/Button";
+import { PageHero, Section, SectionHeading } from "../components/ui/Page";
+import { motion, stagger, scaleIn, useViewport } from "../components/ui/Motion";
+import { VERIFIED_METRICS, BRAND, BOOK_A_CALL } from "../data/content";
 import { Seo } from "../components/Seo";
 
+const PARTNERSHIP_HREF = `mailto:${BRAND.email}?subject=${encodeURIComponent("Partnership enquiry")}`;
+
+// Relevance to the UN goals, without implying endorsement or certification.
 const SDGS = [
   {
     number: "SDG 4",
-    label: "Quality Education",
-    heading: "Dethroning Rote Memorisation",
-    body: "We build learning environments where critical thinking, structural logic, and emotional sovereignty replace passive copying. Every Discovery Haven studio is designed to develop the kind of deep, transferable learning that standard schooling rarely reaches. We do not ask children to memorise and repeat. We ask them to investigate, debate, create, and prove.",
-    outcomes: [
-      "Studio-based learning that develops critical thinking over content recall",
-      "Weekly live sessions that build communication and self-expression progressively",
-      "A published youth literary anthology that gives scholars a permanent creative legacy",
-      "Open-licensed pedagogical resources available to educators globally",
-    ],
-    actions: [
-      { label: "View Studio Media and Student Projects →", href: "/explore" },
-      { label: "Watch Our Labs in Action →", href: "/explore" },
-    ],
-  },
-  {
-    number: "SDG 5",
-    label: "Gender Equality",
-    heading: "Elevating Diverse Youth Voices",
-    body: "Our studios intentionally cultivate space for young girls to lead. In every cohort, we ensure that female scholars are not just participants but protagonists, mastering forensic logic, debate, and strategic communication so they can confidently shape civic discourse now and in the future. Discovery Haven believes that gender equality in education begins not at university but in the earliest years of learning, when a child first discovers what she is capable of.",
-    outcomes: [
-      "Intentional facilitation that draws female scholars into leadership roles within every session",
-      "Debate and public speaking tracks that give young girls a structured platform to own their voice",
-      "A gallery of student leaders documenting the achievements of female scholars across every cohort",
-    ],
-    actions: [
-      { label: "See Our Gallery of Student Leaders →", href: "/explore" },
-      { label: "Watch Tournament Debates →", href: "/explore" },
-    ],
-  },
-  {
-    number: "SDG 10",
-    label: "Reduced Inequalities",
-    heading: "Democratising Elite 21st-Century Competencies",
-    body: "The skills Discovery Haven teaches, such as critical thinking, emotional intelligence, confident communication, and creative expression, have historically been available only to children in elite private institutions. We reject that status quo. By designing virtual, accessible programmes and actively taking our methodology into underserved communities through outreach tracks, we ensure that no child is excluded from the kind of learning that changes the trajectory of a life.",
-    outcomes: [
-      "Virtual delivery model that removes geographic and logistical barriers to access",
-      "Scholarship and sponsorship pathways for children from underserved communities",
-      "Outreach tracks that bring Discovery Haven methodology directly into public schools and community spaces",
-      "Open-access publication of student work celebrating achievement across all backgrounds",
-    ],
-    actions: [
-      { label: "Explore Our Outreach Footprint →", href: "/explore" },
-      { label: "See Our Community Works →", href: "/explore" },
-    ],
+    title: "Quality Education",
+    desc: "Our programmes support learning beyond the classroom, giving children room to explore, create and practise.",
+    tone: "bg-yellow",
   },
   {
     number: "SDG 17",
-    label: "Partnerships for the Goals",
-    heading: "Building the Alliances That Scale the Work",
-    body: "Discovery Haven cannot achieve its mission alone, and we are not trying to. SDG 17 is about building the strategic partnerships that multiply impact beyond what any single organisation can achieve. Every friend of Discovery Haven, every co-curator, and every institutional funder is a direct expression of SDG 17 in action. We actively build and maintain partnerships with cultural institutes, corporate foundations, universities, publishing houses, civic organisations, and government education bodies around a shared commitment to transformative child education.",
-    outcomes: [
-      "Active partnership framework connecting cultural institutes, embassies, and philanthropic foundations",
-      "Co-publication and co-distribution of student work through Our Nigeria Publishing",
-      "Community event partnerships including WildRoots Camp and Base Camp Kids",
-      "Institutional endorsement programme for schools and educational bodies",
-    ],
-    actions: [
-      { label: "Explore Partnership Opportunities →", href: "/partnership" },
-      { label: "Download Our Sponsorship Kit →", href: "/partnership" },
-    ],
+    title: "Partnerships for the Goals",
+    desc: "We look for opportunities to collaborate with schools, organisations and families to create learning experiences together.",
+    tone: "bg-turquoise",
   },
-];
-
-const REPORT_ITEMS = [
-  "Cohort-by-cohort scholar development data",
-  "Critical thinking and logical reasoning growth metrics",
-  "Communication confidence assessments before and after each studio",
-  "Emotional intelligence and self-regulation outcome tracking",
-  "Pedagogical performance analysis and programme evolution notes",
-  "Case studies from individual scholar journeys",
-];
-
-const ADVOCACY_ITEMS = [
-  "Open-access publication of The Discovery Codex, our permanent youth literary anthology",
-  "Inter-school and inter-district tournaments open to public and private schools across Nigeria",
-  "Community outreach sessions bringing Discovery Haven methodology into underserved neighbourhoods",
-  "Public exhibitions of student work celebrating every scholar's achievement regardless of background",
-  "Partnerships with civic bodies, local government education departments, and cultural organisations",
-  "The Discovery Haven Children's Summit, our annual flagship event where scholars perform, present, and lead before a live audience",
-];
-
-const FUNDERS = [
-  "British Council",
-  "UNICEF",
-  "Goethe-Institut",
-  "Ford Foundation",
-  "Tony Elumelu Foundation",
-  "African Development Bank",
-  "Commonwealth Education Trust",
 ];
 
 export default function Impact() {
   return (
     <>
-      <Seo title="Impact" description={`${IMPACT_METRICS.map((m) => `${m.number} ${m.label.toLowerCase()}`).join(", ")}. See how Discovery Haven measures and reports its work.`} />
-      {/* HERO */}
-      <section className="bg-cream overflow-hidden pt-36 pb-16 lg:pt-44 lg:pb-24">
-        <motion.div
-          className="max-w-4xl mx-auto px-4 text-center"
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-        >
-          <SectionLabel>Impact</SectionLabel>
-          <h1 className="font-cherry text-h1 text-dark mb-6">
-            {IMPACT_METRICS.map((m, i) => (
-              <span key={m.label} className="inline-block">
-                {m.number} {m.label.toLowerCase()}
-                {i < IMPACT_METRICS.length - 1 && (
-                  <span aria-hidden="true" className="mx-3 text-aqua">
-                    ·
-                  </span>
+      <Seo
+        title="Impact"
+        description="See the experiences Discovery Haven has created, the work children have shared and what we’re learning along the way."
+      />
+
+      <PageHero
+        label="Impact"
+        title="Small discoveries. Meaningful progress."
+        intro="See the experiences we’ve created, the work children have shared and what we’re learning along the way."
+      />
+
+      {/* OUR REACH */}
+      <Section tone="yellow">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="mb-10 font-cherry text-h2">Our reach</h2>
+          <dl className="flex flex-wrap justify-center gap-x-16 gap-y-10">
+            {VERIFIED_METRICS.map((m) => (
+              <div key={m.label} className="flex flex-col">
+                <dt className="mt-2 font-body font-bold text-ink/85">{m.label}</dt>
+                <dd className="order-first font-cherry text-h1">{m.number}</dd>
+                {(m.basis || m.asOf) && (
+                  <dd className="mt-1 font-body text-sm text-ink/75">
+                    {[m.basis, m.asOf && `as of ${m.asOf}`].filter(Boolean).join(", ")}
+                  </dd>
                 )}
-              </span>
+              </div>
             ))}
-          </h1>
-          <p className="text-dark/80 font-body text-lead max-w-3xl mx-auto mb-8">
-            Every programme we run is tracked, evaluated and reported, so
-            families, schools and partners can see what children are gaining.
-          </p>
-          <div className="rounded-2xl border-2 border-dark bg-white px-6 py-4 mb-10 max-w-3xl mx-auto text-left">
-            <p className="font-body text-dark text-sm font-bold mb-1">
-              Primary alignment: SDG 4 Quality Education · SDG 17 Partnerships
-              for the Goals
+          </dl>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
+          <div>
+            <h2 className="mb-5 font-cherry text-h3">What children create and practise</h2>
+            <p className="font-body text-lead text-white/80">
+              Children write stories, prepare speeches, investigate questions
+              and work together on challenges. See their work in our
+              experiences and cohort galleries.
             </p>
-            <p className="font-body text-dark/70 text-sm">
-              Secondary alignment: SDG 5 Gender Equality · SDG 10 Reduced
-              Inequalities · SDG 16 Peace, Justice and Strong Institutions
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <ButtonLink to="/impact/reports" variant="primary" size="lg">
-              Read our impact reports
-            </ButtonLink>
-            <ButtonLink to="/partnership" variant="outline-dark" size="lg">
-              Explore partnerships
+            <ButtonLink to="/explore" variant="outline" className="mt-8">
+              See our experiences
             </ButtonLink>
           </div>
-        </motion.div>
-      </section>
+          <div>
+            <h2 className="mb-5 font-cherry text-h3">What we’re learning</h2>
+            <p className="font-body text-lead text-white/80">
+              We use session observations, children’s work and parent feedback
+              to improve our programmes.
+            </p>
+          </div>
+        </div>
+      </Section>
 
-      {/* SECTION INTRO */}
-      <section className="py-16 md:py-24 bg-canvas">
-        <motion.div
-          className="max-w-3xl mx-auto px-4 text-center"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={useViewport}
-        >
-          <h2 className="font-cherry text-h2 text-dark mb-6">
-            Impact, advocacy, and global alignment are three parts of one mission.
-          </h2>
-          <p className="text-gray-600 font-body text-lead">
-            At Discovery Haven, impact is not a department. It is a way of
-            operating. Everything we measure, every partnership we build, and
-            every community we advocate for is rooted in the same conviction
-            that drove Stella to start this organisation, which is that every child
-            carries extraordinary potential, and that potential deserves to be
-            nurtured, documented, and amplified. This page tells the story of
-            what that looks like in practice.
-          </p>
-        </motion.div>
-      </section>
+      <Section tone="panel">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            title="Reports and reflections"
+            intro="Read the reports we have published so far."
+          />
+          <ButtonLink to="/impact/reports" size="lg">
+            Go to reports <ArrowRight size={18} aria-hidden="true" />
+          </ButtonLink>
+        </div>
+      </Section>
 
-      {/* METRICS STRIP */}
-      <section className="bg-aqua py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Section>
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            title="Our wider purpose"
+            intro="Our work supports learning beyond the classroom and opportunities to collaborate. Here is how it relates to two of the UN Sustainable Development Goals."
+          />
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-3 gap-8"
+            className="grid gap-5 md:grid-cols-2"
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={useViewport}
           >
-            {IMPACT_METRICS.map((m) => (
-              <motion.div
-                key={m.label}
-                variants={scaleIn}
-                className="text-center"
-              >
-                <div className="font-cherry text-5xl lg:text-6xl text-white mb-2">
-                  {m.number}
-                </div>
-                <div className="font-body text-white/80 font-semibold text-sm">
-                  {m.label}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* PART ONE — IMPACT REPORTS */}
-      <section className="py-20 md:py-28 bg-cream">
-        <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <SectionLabel>Part one: Impact reports and insights</SectionLabel>
-            <h2 className="font-cherry text-h2 text-dark mb-3 mt-4">
-              Data That Proves the Work.
-            </h2>
-            <p className="font-body text-lead text-aqua font-bold mb-6">
-              We do not just believe in our programmes. We measure them.
-            </p>
-            <p className="text-gray-600 font-body text-lead mb-4">
-              At Discovery Haven, every cohort ends with a comprehensive
-              evaluation. We track how scholars grow across three core
-              dimensions: critical thinking and logical reasoning,
-              communication and self-expression, and emotional intelligence and
-              self-regulation. Our seasonal impact reports translate what
-              happens inside our virtual studios into hard, honest metrics that
-              tell us what is working, what needs to evolve, and how far each
-              child has come from where they started.
-            </p>
-            <p className="text-gray-600 font-body text-lead mb-10">
-              We open-license our insights deliberately. We want our models to
-              serve as transparent blueprints for educators, researchers, and
-              policymakers who are working toward the same goal of raising a generation
-              of children who are genuinely prepared for the world they are
-              inheriting.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="bg-white rounded-3xl p-8 mb-10"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <h3 className="font-cherry text-h3 text-dark mb-6">
-              What Our Reports Contain
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {REPORT_ITEMS.map((item, i) => (
-                <div key={i} className="flex gap-3 items-start">
-                  <div className="w-5 h-5 rounded-full bg-aqua flex-shrink-0 mt-0.5 flex items-center justify-center">
-                    <span className="text-white font-bold text-xs">
-                      {i + 1}
-                    </span>
-                  </div>
-                  <span className="font-body text-gray-700 text-sm leading-relaxed">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => (window.location.href = "/impact/reports")}
-            >
-              Download Our Latest Impact Report →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* PART TWO — SDGs */}
-      <section className="py-20 md:py-28 bg-canvas">
-        <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-            className="mb-16"
-          >
-            <SectionLabel>
-              Part two: Global alignment and SDG mapping
-            </SectionLabel>
-            <h2 className="font-cherry text-h2 text-dark mb-3 mt-4">
-              Local Execution. Global Standards. Measurable Impact.
-            </h2>
-            <p className="font-body text-lead text-aqua font-bold mb-6">
-              Discovery Haven maps every learning outcome against the United
-              Nations Sustainable Development Goals because local execution
-              must meet global accountability.
-            </p>
-            <p className="text-gray-600 font-body text-lead mb-4">
-              When Discovery Haven maps its work against the United Nations
-              SDGs, it is not performative. It is strategic. It signals to
-              global funders, embassies, cultural institutes, and philanthropic
-              foundations that our work meets internationally recognised
-              standards of educational impact. It opens doors to partnerships
-              with the British Council, UNICEF, the Goethe-Institut, the Ford
-              Foundation, the African Development Bank, and the Commonwealth
-              Education Trust. And it holds us accountable because measuring
-              against global benchmarks means we cannot hide behind vague claims
-              of positive impact. We have to prove it.
-            </p>
-            <p className="text-gray-600 font-body text-lead">
-              When a child in Lagos learns to debate with evidence and lead with
-              empathy, that is SDG 4 in action. When a young girl stands up in
-              our Loud and Fearless studio and delivers a speech that changes
-              how her peers think, that is SDG 5. When a child from an
-              underserved community accesses the same quality of deeper learning
-              as their counterpart in a private school, that is SDG 10. When
-              Discovery Haven builds strategic partnerships with cultural
-              institutes, embassies, and philanthropic foundations to scale that
-              access, that is SDG 17.
-            </p>
-          </motion.div>
-
-          <div className="flex flex-col gap-10">
-            {SDGS.map((sdg, i) => (
+            {SDGS.map((sdg) => (
               <motion.div
                 key={sdg.number}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="show"
-                viewport={useViewport}
-                className="bg-gray-50 rounded-3xl p-8"
+                variants={scaleIn}
+                className={`${sdg.tone} rounded-4xl p-8 text-ink lg:p-10`}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="bg-aqua text-white font-bold font-body text-xs px-3 py-1.5 rounded-full">
-                    {sdg.number}
-                  </span>
-                  <span className="font-cherry text-xl text-dark">
-                    {sdg.label}
-                  </span>
-                </div>
-                <h3 className="font-cherry text-h3 text-dark mb-3">
-                  {sdg.heading}
-                </h3>
-                <p className="text-gray-600 font-body text-base leading-relaxed mb-6">
-                  {sdg.body}
-                </p>
-                <p className="font-bold font-body text-dark text-sm mb-3">
-                  How we advance {sdg.number}:
-                </p>
-                <ul className="flex flex-col gap-2 mb-6">
-                  {sdg.outcomes.map((o, j) => (
-                    <li key={j} className="flex gap-3 items-start">
-                      <div className="w-1.5 h-1.5 rounded-full bg-aqua flex-shrink-0 mt-2" />
-                      <span className="font-body text-gray-700 text-sm leading-relaxed">
-                        {o}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-3">
-                  {sdg.actions.map((a) => (
-                    <Link
-                      key={a.label}
-                      to={a.href}
-                      className="inline-flex items-center gap-1 text-aqua font-bold font-body text-sm hover:gap-2 transition-all"
-                    >
-                      {a.label}
-                    </Link>
-                  ))}
-                </div>
+                <span className="mb-5 inline-block rounded-full bg-ink px-4 py-1.5 font-body text-sm font-extrabold text-white">
+                  {sdg.number}
+                </span>
+                <h3 className="mb-3 font-cherry text-h3">{sdg.title}</h3>
+                <p className="font-body leading-relaxed text-ink/85">{sdg.desc}</p>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </Section>
+
+      <Section tone="turquoise" className="text-center">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-5 font-cherry text-h2">Help more children take part</h2>
+          <p className="mx-auto mb-9 max-w-prose font-body text-lead text-ink/85">
+            Explore ways to collaborate, host an experience or discuss
+            programme sponsorship.
+          </p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <ButtonLink to={PARTNERSHIP_HREF} variant="ink" size="lg">
+              Discuss a partnership
+            </ButtonLink>
+            <ButtonLink to={BOOK_A_CALL.href} variant="outline" size="lg" className="border-ink text-ink hover:bg-ink hover:text-white">
+              Book a call
+            </ButtonLink>
           </div>
-
-          <motion.div
-            className="text-center mt-12"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => (window.location.href = "/partnership")}
-            >
-              View Our Full SDG Mapping Document →
-            </Button>
-          </motion.div>
         </div>
-      </section>
-
-      {/* PART THREE — ADVOCACY */}
-      <section className="py-20 md:py-28 bg-cream">
-        <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-            className="mb-12"
-          >
-            <SectionLabel>Part three: Advocacy and outreach</SectionLabel>
-            <h2 className="font-cherry text-h2 text-dark mb-3 mt-4">
-              Advocacy That Goes Beyond the Classroom.
-            </h2>
-            <p className="font-body text-lead text-aqua font-bold mb-6">
-              True educational equity means ensuring that high-calibre deeper
-              learning is never a luxury.
-            </p>
-            <p className="text-gray-600 font-body text-lead mb-4">
-              The children who need Discovery Haven most are not always the ones
-              who can find us most easily. That is why advocacy is not an
-              afterthought at Discovery Haven, but a core function of
-              everything we build.
-            </p>
-            <p className="text-gray-600 font-body text-lead mb-4">
-              Through our outreach tracks, we actively take our studio
-              methodologies into underserved communities. We bridge gaps between
-              public and private educational networks. We challenge the
-              rote-learning status quo through public exhibitions,
-              inter-district tournaments, and localised community activities. We
-              document and share what we find because the evidence of what is
-              possible for children who are given the right environment is the
-              most powerful advocacy tool we have.
-            </p>
-            <p className="text-gray-600 font-body text-lead">
-              We are not just building programmes. We are building the argument
-              for a different kind of education and making that argument loud
-              enough that systems have to listen.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="bg-white rounded-3xl p-8 mb-10"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <h3 className="font-cherry text-h3 text-dark mb-6">
-              Our Advocacy Work Includes
-            </h3>
-            <div className="flex flex-col gap-3">
-              {ADVOCACY_ITEMS.map((item, i) => (
-                <div key={i} className="flex gap-3 items-start">
-                  <div className="w-1.5 h-1.5 rounded-full bg-aqua flex-shrink-0 mt-2" />
-                  <span className="font-body text-gray-700 text-sm leading-relaxed">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => (window.location.href = "/explore")}
-            >
-              Explore Our Outreach Footprint →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FUNDER CREDIBILITY */}
-      <section className="bg-dark py-20 md:py-28">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <SectionLabel className="text-yellow">
-              For institutional partners and funders
-            </SectionLabel>
-            <h2 className="font-cherry text-h2 text-white mb-6 mt-4">
-              Discovery Haven is built for institutional partnership.
-            </h2>
-            <p className="text-gray-300 font-body text-lead mb-6 max-w-2xl mx-auto">
-              Our impact documentation, SDG alignment framework, and
-              open-licensed pedagogical reports are designed to meet the due
-              diligence requirements of global funders and institutional
-              partners. We maintain detailed cohort records, outcome data, and
-              programme evaluation reports that are available to verified
-              institutional partners on request.
-            </p>
-            <p className="text-gray-400 font-body text-base mb-8">
-              We are actively pursuing partnerships and funding relationships
-              with the following organisations:
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 mb-10">
-              {FUNDERS.map((f) => (
-                <span
-                  key={f}
-                  className="bg-white/10 text-white font-body text-sm font-bold px-4 py-2 rounded-full"
-                >
-                  {f}
-                </span>
-              ))}
-            </div>
-            <p className="text-gray-400 font-body text-base mb-10 max-w-xl mx-auto">
-              If you represent a funding body, embassy, cultural institute, or
-              institutional partner and would like to discuss a formal
-              partnership, programme sponsorship, or grant alignment, we would
-              love to hear from you.
-            </p>
-            <Button
-              variant="yellow"
-              size="lg"
-              onClick={() => (window.location.href = "/contact")}
-            >
-              Get in Touch About a Partnership →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CLOSING STRIP */}
-      <section className="bg-aqua py-20 md:py-28">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={useViewport}
-          >
-            <h2 className="font-cherry text-h2 text-white mb-6">
-              Every data point represents a child who showed up, did the work,
-              and left different.
-            </h2>
-            <p className="text-white/85 font-body text-lead mb-10">
-              Behind every metric in our impact reports is a real child, a
-              child who found their voice in Loud and Fearless, who published
-              their first story in Creative Quest, who learned to sit with a
-              difficult emotion in the EQ Lab, or who cracked a logic puzzle in
-              the Curiosity Box and realised for the first time that they loved
-              thinking. That is what we are measuring. That is what we are
-              protecting. And that is what every partnership, every report, and
-              every advocacy effort at Discovery Haven exists to sustain.
-            </p>
-            <Button
-              variant="yellow"
-              size="lg"
-              onClick={() => (window.location.href = "/partnership")}
-            >
-              Join the Mission and Become a Partner →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
+      </Section>
     </>
   );
 }

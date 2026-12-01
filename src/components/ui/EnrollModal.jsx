@@ -3,6 +3,10 @@ import { X } from 'lucide-react'
 import { Button } from './Button'
 import { usePaystack } from '../../hooks/usePaystack'
 
+const INPUT = 'input-field'
+const LABEL = 'mb-1.5 block font-body text-sm font-extrabold text-white'
+
+// Registration for a confirmed event (see EVENTS in data/content.js).
 export function EnrollModal({ isOpen, onClose, event }) {
   const [form, setForm] = useState({ name: '', email: '', childName: '', childAge: '' })
   const [loading, setLoading] = useState(false)
@@ -10,6 +14,8 @@ export function EnrollModal({ isOpen, onClose, event }) {
   const { pay } = usePaystack()
 
   if (!isOpen || !event) return null
+
+  const update = (field) => (e) => setForm((p) => ({ ...p, [field]: e.target.value }))
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -24,7 +30,7 @@ export function EnrollModal({ isOpen, onClose, event }) {
         'Event': event.title,
         'Event Id': event.id,
       },
-      onSuccess: (res) => {
+      onSuccess: () => {
         setLoading(false)
         setSuccess(true)
         if (window.fbq) {
@@ -41,51 +47,63 @@ export function EnrollModal({ isOpen, onClose, event }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 z-10">
-        <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-dark transition-colors">
-          <X size={24} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 py-10">
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="event-title"
+        className="relative z-10 my-auto w-full max-w-md rounded-4xl border border-white/15 bg-panel p-7 text-white sm:p-8"
+      >
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <X size={22} />
         </button>
 
         {success ? (
-          <div className="text-center py-8">
-            <div className="text-5xl mb-4">🎉</div>
-            <h3 className="font-cherry text-h3 text-dark mb-2">You're Enrolled!</h3>
-            <p className="text-gray-600 font-body">We'll send confirmation details to <strong>{form.email}</strong>. See you at <strong>{event.title}</strong>!</p>
+          <div className="py-8 text-center">
+            <h3 className="mb-2 font-cherry text-h3">Payment received</h3>
+            <p className="font-body text-white/80">
+              We’ll send confirmation details to <strong>{form.email}</strong>.
+            </p>
             <Button className="mt-6" onClick={onClose}>Close</Button>
           </div>
         ) : (
           <>
-            <div className="mb-6">
-              <div className="inline-block px-3 py-1 rounded-full text-xs font-bold font-body mb-3" style={{ backgroundColor: event.dateBarColor, color: event.dateBarTextColor }}>
-                {event.date} · {event.duration}
-              </div>
-              <h3 className="font-cherry text-h3 text-dark">{event.title}</h3>
-              <p className="text-aqua font-bold font-body mt-1">₦{event.price?.toLocaleString()}</p>
+            <div className="mb-6 pr-10">
+              <span className="mb-3 inline-block rounded-full bg-yellow px-3 py-1 font-body text-xs font-extrabold text-ink">
+                {[event.date, event.duration, event.ages && `Ages ${event.ages}`].filter(Boolean).join(' · ')}
+              </span>
+              <h3 id="event-title" className="font-cherry text-h3">{event.title}</h3>
+              {event.price ? (
+                <p className="mt-1 font-body font-extrabold text-yellow">₦{event.price.toLocaleString()}</p>
+              ) : null}
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-dark font-body mb-1">Your Name</label>
-                <input required className="w-full border border-gray-200 rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:ring-2 focus:ring-aqua" value={form.name} onChange={e => setForm(p => ({...p, name: e.target.value}))} />
+                <label htmlFor="ev-name" className={LABEL}>Your name</label>
+                <input id="ev-name" required className={INPUT} value={form.name} onChange={update('name')} />
               </div>
               <div>
-                <label className="block text-sm font-bold text-dark font-body mb-1">Your Email</label>
-                <input required type="email" className="w-full border border-gray-200 rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:ring-2 focus:ring-aqua" value={form.email} onChange={e => setForm(p => ({...p, email: e.target.value}))} />
+                <label htmlFor="ev-email" className={LABEL}>Your email</label>
+                <input id="ev-email" required type="email" className={INPUT} value={form.email} onChange={update('email')} />
               </div>
               <div>
-                <label className="block text-sm font-bold text-dark font-body mb-1">Child's Name</label>
-                <input required className="w-full border border-gray-200 rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:ring-2 focus:ring-aqua" value={form.childName} onChange={e => setForm(p => ({...p, childName: e.target.value}))} />
+                <label htmlFor="ev-child" className={LABEL}>Child’s name</label>
+                <input id="ev-child" required className={INPUT} value={form.childName} onChange={update('childName')} />
               </div>
               <div>
-                <label className="block text-sm font-bold text-dark font-body mb-1">Child's Age</label>
-                <input required type="number" min="4" max="18" className="w-full border border-gray-200 rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:ring-2 focus:ring-aqua" value={form.childAge} onChange={e => setForm(p => ({...p, childAge: e.target.value}))} />
+                <label htmlFor="ev-age" className={LABEL}>Child’s age</label>
+                <input id="ev-age" required type="number" min="4" max="18" className={INPUT} value={form.childAge} onChange={update('childAge')} />
               </div>
-              <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
-                {loading ? 'Processing...' : `Pay ₦${event.price?.toLocaleString()} & Enrol`}
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? 'Processing…' : `Pay ₦${event.price?.toLocaleString()} and register`}
               </Button>
-              <p className="text-center text-xs text-gray-400 font-body">Secured by Paystack · SSL Encrypted</p>
+              <p className="text-center font-body text-xs text-white/60">Secure checkout with Paystack</p>
             </form>
           </>
         )}

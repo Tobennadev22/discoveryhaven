@@ -1,22 +1,28 @@
 import { cn } from "../../lib/utils";
 
-// A small yellow "sticker" tag above a section heading. It carries its own
-// colours so it reads on both light and dark sections; colour classes passed
-// in from older call sites are dropped so they can't clash with the sticker.
-export function SectionLabel({ children, className }) {
-  const layout = (className || "")
-    .split(/\s+/)
-    .filter((c) => c && !/^text-(aqua|yellow|white|dark|slate|gray)/.test(c))
-    .join(" ");
-
+// A small "sticker" tag above a section heading. Yellow by default; use
+// tone="ink" when it sits on a yellow or turquoise band.
+export function SectionLabel({ children, className, tone = "yellow" }) {
+  const tones = {
+    yellow: "bg-yellow text-ink",
+    turquoise: "bg-turquoise text-ink",
+    ink: "bg-ink text-white",
+  };
   return (
     <p
       className={cn(
-        "inline-flex items-center gap-2 -rotate-2 rounded-full border-2 border-dark bg-yellow px-3.5 py-1 mb-5 font-body text-[0.8125rem] font-extrabold leading-snug text-dark shadow-press-sm",
-        layout,
+        "inline-flex items-center gap-2 -rotate-2 rounded-full px-3.5 py-1 mb-5 font-body text-[0.8125rem] font-extrabold leading-snug shadow-press-sm",
+        tones[tone] || tones.yellow,
+        className,
       )}
     >
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-dark" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "h-1.5 w-1.5 rounded-full",
+          tone === "ink" ? "bg-yellow" : "bg-ink",
+        )}
+      />
       {children}
     </p>
   );

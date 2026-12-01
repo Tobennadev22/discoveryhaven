@@ -3,8 +3,8 @@ import { Button, ButtonLink } from "./Button";
 import { SITE } from "../../data/site";
 
 const INPUT =
-  "min-h-[52px] w-full rounded-full border-2 border-dark bg-white px-6 py-3.5 font-body text-dark placeholder:text-dark/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-aqua/50";
-const LABEL = "mb-2 block font-body text-sm font-extrabold text-dark";
+  "min-h-[52px] w-full rounded-full border-2 border-ink bg-white px-6 py-3.5 font-body text-ink placeholder:text-ink/55 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink/40";
+const LABEL = "mb-2 block font-body text-sm font-extrabold text-ink";
 
 // The one Discovery Haven Parent Community signup, open to all parents.
 //
@@ -47,19 +47,19 @@ export function ParentSignup({
   }
 
   const privacy = SITE.privacyUrl ? (
-    <p className="mt-5 text-center font-body text-sm text-dark/80">
+    <p className="mt-5 text-center font-body text-sm text-ink/85">
       We’ll email you activities, ideas and programme updates. You can
       unsubscribe at any time. Read our{" "}
       <a
         href={SITE.privacyUrl}
-        className="font-bold text-dark underline underline-offset-4"
+        className="font-bold text-ink underline underline-offset-4"
       >
         privacy notice
       </a>
       .
     </p>
   ) : (
-    <p className="mt-5 text-center font-body text-sm text-dark/80">
+    <p className="mt-5 text-center font-body text-sm text-ink/85">
       We’ll email you activities, ideas and programme updates. You can
       unsubscribe at any time.
     </p>
@@ -68,16 +68,16 @@ export function ParentSignup({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className={`bg-yellow py-20 md:py-24 ${className}`}
+      className={`bg-turquoise px-5 py-20 text-ink md:py-24 ${className}`}
     >
-      <div className="mx-auto max-w-2xl px-5 text-center">
+      <div className="mx-auto max-w-2xl text-center">
         <Heading
           id={`${id}-heading`}
-          className="font-cherry text-h2 text-dark mb-4"
+          className="font-cherry text-h2 text-ink mb-4"
         >
           {heading}
         </Heading>
-        <p className="font-body text-lead text-dark/80 mb-9">
+        <p className="font-body text-lead text-ink/85 mb-9">
           Join the Discovery Haven Parent Community for simple activities to
           try together, ideas for raising confident young leaders and updates
           on upcoming programmes.
@@ -85,7 +85,7 @@ export function ParentSignup({
 
         {SITE.communityOptInUrl ? (
           <>
-            <ButtonLink to={SITE.communityOptInUrl} variant="primary" size="lg">
+            <ButtonLink to={SITE.communityOptInUrl} variant="ink" size="lg">
               Join the parent community
             </ButtonLink>
             {privacy}
@@ -93,7 +93,7 @@ export function ParentSignup({
         ) : status === "done" ? (
           <p
             role="status"
-            className="rounded-3xl border-2 border-dark bg-white px-6 py-5 font-body text-lg font-extrabold text-dark shadow-press"
+            className="rounded-3xl bg-ink px-6 py-5 font-body text-lg font-extrabold text-white"
           >
             You’re in! Look out for a welcome email from Discovery Haven.
           </p>
@@ -150,7 +150,7 @@ export function ParentSignup({
             <div className="mt-4 text-center">
               <Button
                 type="submit"
-                variant="primary"
+                variant="ink"
                 size="lg"
                 className="w-full sm:w-auto"
                 disabled={status === "sending"}
@@ -161,7 +161,7 @@ export function ParentSignup({
             <p
               id={`${id}-error`}
               role="alert"
-              className="mt-4 min-h-[1.5rem] text-center font-body text-sm font-bold text-dark"
+              className="mt-4 min-h-[1.5rem] text-center font-body text-sm font-bold text-ink"
             >
               {status === "error"
                 ? "We couldn’t submit your details. Check your email address and try again."

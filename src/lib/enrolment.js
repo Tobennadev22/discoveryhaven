@@ -6,7 +6,8 @@ import { COMMUNITY_HREF } from "../data/site";
 //   open     : Enrolment open. Needs a current campaignUrl, otherwise the
 //              course is treated as "between" so no dead link is shown.
 //   full     : This group is full. Waitlist if one exists, else updates.
-//   finished : This cohort has ended. Programme updates.
+//   ended    : This cohort has ended. Programme updates. ("finished"
+//              is still accepted, for older records.)
 //
 // Returns { status, label, action: { label, href } }.
 export function enrolmentState(course) {
@@ -17,7 +18,7 @@ export function enrolmentState(course) {
     return {
       status: "open",
       label: "Enrolment open",
-      action: { label: "See dates, fee and registration", href: e.campaignUrl },
+      action: { label: "See dates and registration", href: e.campaignUrl },
     };
   }
   if (e.status === "full") {
@@ -29,9 +30,9 @@ export function enrolmentState(course) {
         : { label: "Get programme updates", href: COMMUNITY_HREF },
     };
   }
-  if (e.status === "finished") {
+  if (e.status === "ended" || e.status === "finished") {
     return {
-      status: "finished",
+      status: "ended",
       label: "This cohort has ended",
       action: { label: "Get programme updates", href: COMMUNITY_HREF },
     };

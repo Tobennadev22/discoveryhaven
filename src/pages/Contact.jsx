@@ -1,91 +1,121 @@
-import { Mail, Phone, CalendarDays } from "lucide-react";
-import { ButtonLink } from "../components/ui/Button";
-import { SectionLabel } from "../components/ui/SectionLabel";
-import { motion, fadeUp, stagger, scaleIn, useViewport } from "../components/ui/Motion";
+import { Mail, Phone, CalendarDays, MessageCircle } from "lucide-react";
+import { PageHero, Section } from "../components/ui/Page";
+import { motion, stagger, scaleIn, useViewport } from "../components/ui/Motion";
 import { Seo } from "../components/Seo";
 import { BRAND, BOOK_A_CALL } from "../data/content";
+import { SITE } from "../data/site";
 
-// The old message form showed "Message Received!" without sending anything.
-// Until an approved form destination is connected and delivery is tested,
-// this page offers only channels that are known to work.
-// Social links are left out until their exact profile URLs are confirmed.
-const phoneHref = `tel:+${BRAND.phoneNumber.replace(/\D/g, "").replace(/^2340/, "234")}`;
+// Phone and WhatsApp: the old content lists two different numbers. Both
+// come from data, so they can be corrected in one place once confirmed.
+const telHref = `tel:${BRAND.phoneNumber.replace(/[^\d+]/g, "").replace("+2340", "+234")}`;
+
+const CARDS = [
+  {
+    icon: Mail,
+    title: "Email us",
+    text: BRAND.email,
+    href: `mailto:${BRAND.email}`,
+    action: "Send an email",
+  },
+  {
+    icon: Phone,
+    title: "Call",
+    text: BRAND.phoneNumber,
+    href: telHref,
+    action: "Call us",
+  },
+  ...(SITE.whatsappNumber
+    ? [
+        {
+          icon: MessageCircle,
+          title: "Message us",
+          text: `WhatsApp +${SITE.whatsappNumber}`,
+          href: `https://wa.me/${SITE.whatsappNumber}`,
+          action: "Open WhatsApp",
+          external: true,
+        },
+      ]
+    : []),
+  {
+    icon: CalendarDays,
+    title: "Book a call",
+    text: "Choose an appointment on our Calendly page.",
+    href: BOOK_A_CALL.href,
+    action: "Pick a time",
+  },
+];
+
+const SOCIALS = [
+  { label: "Instagram", href: SITE.instagramUrl },
+  { label: "Facebook", href: SITE.facebookUrl },
+].filter((s) => s.href);
 
 export default function Contact() {
-  const channels = [
-    {
-      Icon: Mail,
-      title: "Email",
-      body: "Write to us about programmes, partnerships, press or anything else.",
-      href: `mailto:${BRAND.email}`,
-      cta: BRAND.email,
-    },
-    {
-      Icon: Phone,
-      title: "Phone",
-      body: "Call or message us during working hours (WAT).",
-      href: phoneHref,
-      cta: BRAND.phoneNumber,
-    },
-    {
-      Icon: CalendarDays,
-      title: "Book a call",
-      body: "Want help choosing a programme or exploring a partnership? Pick a time to talk with us.",
-      href: BOOK_A_CALL.href,
-      cta: "Pick a time",
-    },
-  ];
-
   return (
     <>
-      <Seo title="Contact" description={"Get in touch with Discovery Haven by email or phone, or book a call."} />
-      <section className="bg-cream pt-36 pb-12 lg:pt-44 lg:pb-16">
-        <motion.div
-          className="max-w-2xl mx-auto px-4 text-center"
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-        >
-          <SectionLabel>Contact</SectionLabel>
-          <h1 className="font-cherry text-h1 text-dark mb-6">Get in touch</h1>
-          <p className="text-dark/80 font-body text-lead">
-            We’d love to hear from you. Choose the way that suits you best.
-          </p>
-        </motion.div>
-      </section>
+      <Seo
+        title="Contact"
+        description="Ask Discovery Haven about programmes, partnerships or something you’d like to explore."
+      />
 
-      <section className="pb-20 md:pb-28 bg-cream">
-        <motion.ul
-          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-5 md:grid-cols-3"
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={useViewport}
-        >
-          {channels.map(({ Icon, title, body, href, cta }) => (
-            <motion.li
-              key={title}
-              variants={scaleIn}
-              className="flex flex-col rounded-4xl border-2 border-dark bg-white p-7"
-            >
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-lilac text-dark">
-                <Icon size={22} aria-hidden="true" />
-              </span>
-              <h2 className="font-body font-extrabold text-h4 text-dark mb-2">
-                {title}
-              </h2>
-              <p className="font-body text-dark/80 mb-6">{body}</p>
-              <ButtonLink
-                to={href}
-                variant="outline-dark"
-                className="mt-auto w-full [overflow-wrap:anywhere]"
+      <PageHero
+        label="Contact"
+        title="We’d love to hear from you."
+        intro="Ask about programmes, partnerships or something you’d like to explore with Discovery Haven."
+      />
+
+      <Section tone="panel">
+        <div className="mx-auto max-w-7xl">
+          <motion.ul
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={useViewport}
+          >
+            {CARDS.map(({ icon: Icon, title, text, href, action, external }, i) => (
+              <motion.li
+                key={title}
+                variants={scaleIn}
+                className={`${i % 2 ? "bg-turquoise" : "bg-yellow"} flex flex-col rounded-4xl p-7 text-ink`}
               >
-                {cta}
-              </ButtonLink>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </section>
+                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-white">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h2 className="mb-2 font-cherry text-h4">{title}</h2>
+                <p className="mb-6 font-body font-bold text-ink/85 [overflow-wrap:anywhere]">{text}</p>
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="mt-auto inline-flex min-h-[44px] w-fit items-center font-body font-extrabold underline decoration-[3px] underline-offset-[6px]"
+                >
+                  {action}
+                </a>
+              </motion.li>
+            ))}
+          </motion.ul>
+
+          {SOCIALS.length > 0 && (
+            <div className="mt-14">
+              <h2 className="mb-4 font-cherry text-h3">Stay connected</h2>
+              <ul className="flex flex-wrap gap-4">
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center rounded-full border-2 border-white px-5 font-body font-extrabold hover:bg-white hover:text-ink"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </Section>
     </>
   );
 }

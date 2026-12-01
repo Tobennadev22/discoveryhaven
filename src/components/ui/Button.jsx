@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom'
 import { cn } from '../../lib/utils'
 
-// Buttons are "stickers": an ink outline sitting on a solid ink edge that
-// the button presses down into when clicked.
+// Buttons are "stickers" sitting on a solid black edge that they press
+// down into when clicked.
+//
+//   primary    yellow, the main action on the charcoal canvas
+//   secondary  turquoise, a second action beside a primary one
+//   outline    white outline, a quiet action on the charcoal canvas
+//   ink        charcoal, the action on a yellow or turquoise band
+//   ghost      text only
 const variants = {
-  primary: 'bg-aqua text-white border-dark shadow-press hover:bg-aquaDark',
-  yellow: 'bg-yellow text-dark border-dark shadow-press hover:bg-[#ffd666]',
-  // For links on dark `cocoa` cards.
-  ember: 'bg-ember text-dark border-dark shadow-press hover:bg-[#ffc8ab]',
-  dark: 'bg-dark text-white border-dark shadow-[0_4px_0_0_#6b2bd9] hover:bg-[#3b2450]',
-  outline: 'bg-transparent text-white border-white shadow-press-light hover:bg-white hover:text-dark',
-  'outline-dark': 'bg-white text-dark border-dark shadow-press hover:bg-cream',
-  ghost: 'bg-transparent text-dark border-transparent shadow-none hover:bg-dark/5 active:translate-y-0',
+  primary: 'bg-yellow text-ink border-ink shadow-press hover:bg-yellowHover',
+  secondary: 'bg-turquoise text-ink border-ink shadow-press hover:bg-turquoiseHover',
+  outline: 'bg-transparent text-white border-white shadow-press hover:bg-white hover:text-ink',
+  ink: 'bg-ink text-white border-ink shadow-[0_4px_0_0_rgba(16,27,34,0.35)] hover:bg-panel',
+  ghost: 'bg-transparent text-white border-transparent shadow-none hover:bg-white/10 active:translate-y-0',
 }
 
 const sizes = {
@@ -20,13 +23,13 @@ const sizes = {
   lg: 'min-h-[52px] px-7 py-3.5 text-[1.0625rem]',
 }
 
-function buttonClasses(variant, size, className) {
+export function buttonClasses(variant = 'primary', size = 'md', className) {
   return cn(
-    'inline-flex items-center justify-center gap-2 rounded-full border-2 font-body font-extrabold leading-tight tracking-[0.01em] cursor-pointer select-none',
+    'inline-flex items-center justify-center gap-2 rounded-full border-2 font-body font-extrabold leading-tight tracking-[0.01em] cursor-pointer select-none text-center',
     'transition-[transform,box-shadow,background-color,color] duration-150 ease-out',
     'hover:-translate-y-px active:translate-y-1 active:shadow-none',
     'disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0',
-    variants[variant],
+    variants[variant] || variants.primary,
     sizes[size],
     className
   )

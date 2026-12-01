@@ -1,73 +1,64 @@
 import CourseLandingPage from "./CourseLandingPage";
 
-const FAQ_COMMON = [
-  {
-    q: "Is this in-person or virtual?",
-    a: "Fully virtual, live on Zoom. Your child can join from anywhere in the world.",
-  },
-  {
-    q: "What if my child misses a session?",
-    a: "Session recordings are shared so your child never falls behind.",
-  },
-  {
-    q: "What if I'm not sure this is the right fit?",
-    a: "Book a call with us before enrolling and we'll help you decide.",
-  },
-];
-
+// Evergreen programme page. Cohort 1 (November 2026) is in the cohort
+// archive. Publish the next cohort's confirmed session length and
+// schedule in `schedule` with its registration details.
 const COURSE = {
+  // Matches the slug in api/create-checkout.js and the webhook.
   slug: "loud-and-fearless",
   title: "Loud & Fearless",
-  cohort: "October 2026",
   price: 80000,
-  tag: "Haven Academy · Public Speaking & Debate",
-  headline: "Loud & Fearless: Where Quiet Children Find Their Roar.",
-  subheadline:
-    "A 6-week public speaking and debate lab for ages 7–16. Classes are grouped by age, 7 to 11 and 12 to 16, so every child is challenged at the right level. They will overcome stage fright, master debate, and graduate with a live performance before a real audience.",
-  smallText: "Limited spots · October 2026 Cohort · Starts Soon",
-  problemHeading: "Does your child go silent when it's time to speak up?",
-  problemBody:
-    "Stage fright is not a personality trait, but a skill gap. Most children are never taught how to organise their thoughts under pressure, project their voice with confidence, or hold a room's attention. They freeze, rush, or go quiet. Loud & Fearless changes that, permanently.",
-  whatItIsHeading: "A confidence lab, not a drama class.",
-  whatItIsBody:
-    "Loud & Fearless is a structured public speaking and debate lab. Using friendly debate formats, voice modulation exercises, and quick-thinking challenges, children learn how to back up their opinions with facts, spot weak arguments, deliver powerful speeches, and command a room, all in a safe, encouraging virtual environment where every child is cheered on.",
-  outcomesHeading: "By the end of 6 weeks, your child will have:",
-  outcomes: [
-    "Overcome stage fright through progressive, low-pressure speaking challenges",
-    "Mastered voice modulation, body language, and confident delivery",
-    "Learned to structure arguments and debate respectfully with evidence",
-    "Delivered a final speech confidently before a live virtual guest panel",
+  headline: "Big ideas deserve to be heard.",
+  intro:
+    "From a prepared speech to an unexpected question, Loud & Fearless gives children opportunities to organise their thoughts, express themselves and speak with growing confidence.",
+  sections: [
+    {
+      title: "Find your voice through practice",
+      body: "Through speeches, games and supportive feedback, children learn to share their ideas with an audience.",
+    },
+    {
+      title: "What young speakers practise",
+      body: "Organising a speech, telling a story, supporting an opinion, answering unexpected questions and listening closely to others, along with respectful debate and evidence-based argument.",
+    },
+    {
+      title: "Bring your words to life",
+      body: "Explore how your voice, gestures, facial expressions and pauses help an audience understand and connect with your message.",
+    },
+    {
+      title: "Inside a session",
+      body: [
+        "Prepared Speeches: choose an idea, organise your thoughts and practise delivery.",
+        "Table Topics: respond to a surprise question.",
+        "Club Roles: introduce speakers, keep time and listen for things worth celebrating.",
+      ],
+    },
+    {
+      // Mention the guest panel only where it is confirmed for a cohort.
+      title: "Share your progress",
+      body: "Each cohort ends with a live virtual showcase. Parents receive the practical details before the event.",
+    },
+    {
+      title: "How it works",
+      body: "Six weeks, live online via Zoom. Separate groups for ages 7 to 11 and 12 to 16. The session length and schedule are published with registration details.",
+    },
   ],
-  bonusHeading: "A live graduation showcase, and parents are invited.",
-  bonusBody:
-    "The final session is a live virtual graduation showcase where your child performs before a friendly guest panel, and you get to watch. Parents see the transformation in real time. Your child walks away with a confidence they carry into every classroom, every interview, and every room they enter for the rest of their life.",
+  cohortId: "cohort-1",
+  cohortHeading: "Meet our first cohort",
+  cohortBody:
+    "Loud & Fearless Cohort 1, November 2026. Showcase highlights will be added after the event and permission review.",
+  nextGroupTitle: "Ready for their next speaking adventure?",
+  faqs: [
+    {
+      q: "Is this suitable for a shy child?",
+      a: "Children with different levels of confidence can take part. Practice and encouragement help them build their skills over time. Contact us to discuss your child’s participation needs.",
+    },
+  ],
   schedule: {
-    course: "Loud & Fearless",
-    month: "October 2026",
-    duration: "6 Weeks",
-    sessionSchedule: "Saturdays · 2 hours per session",
-    ages: "7–16",
-    grouping: "Classes grouped by age: 7–11 and 12–16",
-    format: "Virtual via live Zoom sessions",
+    dateLabel: "",
+    sessions: "",
     investment: "₦80,000",
   },
-  testimonial: {
-    quote:
-      "My son used to hide behind me at family events. After Loud & Fearless, he asked to give a speech at his cousin's birthday party. I could not believe what I was watching. He was magnetic.",
-    author: "Parent, Discovery Haven",
-  },
-  faqSpecific: [
-    {
-      q: "Is this suitable for very shy children?",
-      a: "Especially for shy children. The programme is built to be progressive, so no child is put on the spot before they are ready. Confidence is built step by step.",
-    },
-    {
-      q: "How are the age groups structured?",
-      a: "Classes are split into two batches, one for ages 7 to 11 and one for ages 12 to 16. Your child will be placed in the right group after enrolment.",
-    },
-  ],
-  faqCommon: FAQ_COMMON,
-  finalCTA: "October cohort spots are filling. Reserve your child's place now.",
+  campaignQanda: [],
 };
 
 export default function LoudFearless({ mode }) {

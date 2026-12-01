@@ -26,6 +26,9 @@ const LoudFearless = lazy(() => import("./pages/courses/LoudFearless"));
 const CuriosityBox = lazy(() => import("./pages/courses/CuriosityBox"));
 const EQLab = lazy(() => import("./pages/courses/EQLab"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));
+const AdventureGallery = lazy(() => import("./pages/AdventureGallery"));
+const CohortGallery = lazy(() => import("./pages/CohortGallery"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 ReactGA.initialize("G-2QSYVG9JZE");
@@ -53,8 +56,8 @@ function ScrollToTop() {
 
 function PageLoader() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-canvas">
-      <div className="w-8 h-8 rounded-full border-4 border-aqua border-t-transparent animate-spin" />
+    <div className="min-h-screen flex items-center justify-center bg-ink">
+      <div className="w-8 h-8 rounded-full border-4 border-yellow border-t-transparent animate-spin" />
     </div>
   );
 }
@@ -101,12 +104,22 @@ export default function App() {
                     <Route path="/haven-academy" element={<HavenAcademy />} />
                     <Route path="/haven-tribe" element={<HavenTribe />} />
                     <Route path="/explore" element={<Explore />} />
+                    <Route
+                      path="/explore/:adventure"
+                      element={<AdventureGallery />}
+                    />
+                    {/* Virtual cohort galleries, linked from both the
+                        programme page and Experiences. */}
+                    <Route
+                      path="/courses/:programme/cohorts/:cohort"
+                      element={<CohortGallery />}
+                    />
+                    <Route path="/privacy" element={<Privacy />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/impact" element={<Impact />} />
                     <Route path="/impact/reports" element={<Reports />} />
                     {/* Retired routes, redirected to the closest page so
-                        old links and bookmarks keep working. The page
-                        files are kept in src/pages for reference. */}
+                        old links and bookmarks keep working. */}
                     <Route
                       path="/explorers"
                       element={<Navigate to="/explore" replace />}

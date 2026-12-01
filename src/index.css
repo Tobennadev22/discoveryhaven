@@ -42,8 +42,8 @@
     font-family: 'Nunito', sans-serif;
     font-size: 1.0625rem;
     line-height: 1.7;
-    background-color: #fffaf3;
-    color: #2b1838;
+    background-color: #101B22;
+    color: #ffffff;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* Scroll reveals start slightly off to the side; clip them so they
@@ -63,27 +63,26 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: #ffc93c;
-    color: #2b1838;
+    background: #FFEC00;
+    color: #101B22;
   }
-  /* Visible keyboard focus everywhere: purple on light sections, sunflower
-     on dark ones (purple on plum would be too faint to see). */
+  /* Visible keyboard focus everywhere: yellow on the charcoal canvas,
+     charcoal on bright yellow and turquoise fills. */
   :focus-visible {
-    outline: 3px solid #6b2bd9;
+    outline: 3px solid #FFEC00;
     outline-offset: 3px;
   }
-  .bg-dark :focus-visible,
-  .bg-cocoa :focus-visible,
-  .bg-aqua :focus-visible,
-  .bg-dark:focus-visible,
-  .bg-aqua:focus-visible {
-    outline-color: #ffc93c;
+  .bg-yellow :focus-visible,
+  .bg-turquoise :focus-visible,
+  .bg-yellow:focus-visible,
+  .bg-turquoise:focus-visible {
+    outline-color: #101B22;
   }
 }
 
 @layer components {
   .input-field {
-    @apply w-full px-4 py-3 rounded-2xl font-body text-slate-900 bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-aqua text-sm placeholder-gray-400 transition-colors;
+    @apply w-full rounded-2xl border-2 border-white/15 bg-ink px-4 py-3 font-body text-[0.9375rem] text-white placeholder:text-white/45 transition-colors focus:border-yellow focus:outline-none;
   }
 }
 

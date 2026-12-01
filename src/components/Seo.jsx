@@ -29,7 +29,7 @@ export function Seo({ title, description, path }) {
 
   useEffect(() => {
     const fullTitle =
-      title && title !== SITE.name ? `${title} | ${SITE.name}` : `${SITE.name} | Big ideas. Brave voices.`;
+      title && title !== SITE.name ? `${title} | ${SITE.name}` : `${SITE.name} | Where children come alive.`;
     const url = `${SITE.url}${canonicalPath === "/" ? "/" : canonicalPath}`;
     const image = SITE.shareImage
       ? new URL(SITE.shareImage, SITE.url).toString()

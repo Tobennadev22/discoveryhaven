@@ -23,6 +23,16 @@ export const SITE = {
   // Default share image (absolute URL or a path in /public). Leave blank
   // until an approved image is supplied.
   shareImage: "",
+
+  // WhatsApp, in international format without "+". Used by the chat
+  // button and the Contact page. Confirm it is the intended business
+  // number (the old content also lists (+234) 0916-399-2614).
+  whatsappNumber: "2349167723140",
+
+  // Social profiles. Leave blank until each link is verified and tested;
+  // blank links are hidden.
+  instagramUrl: "",
+  facebookUrl: "",
 };
 
 // The single Parent Community destination used by every community CTA.
