@@ -1,0 +1,16 @@
+/*
+ * Add this class to the EXISTING decorative background element.
+ * Keep that element's current positioning, dimensions and background colour.
+ * Path is relative to this CSS file. Adjust if assets are stored elsewhere.
+ */
+.dh-background-icons {
+  background-image: url("./dh-learning-pattern.svg");
+  background-repeat: repeat;
+  background-size: 1120px 640px;
+}
+
+/*
+ * The SVG already contains faint strokes at 12% opacity.
+ * Do not apply opacity to a parent containing page text or cards.
+ * Avoid adding this class directly to a content card.
+ */

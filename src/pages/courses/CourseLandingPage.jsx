@@ -304,7 +304,7 @@ export default function CourseLandingPage({ course, mode = "track" }) {
   const faqs = [...(course.faqs || []), ...SHARED_FAQS];
 
   return (
-    <div className="doodle-bg min-h-screen bg-ink font-body text-white">
+    <div className="dh-background-icons min-h-screen bg-ink font-body text-white">
       <Seo
         title={campaign ? `Enrol in ${course.title}` : course.title}
         description={course.seoDescription || course.intro}

@@ -60,7 +60,7 @@ export default function Home() {
       />
 
       {/* ─── HERO ─── */}
-      <section className="doodle-bg overflow-hidden px-4 pt-32 sm:px-8 lg:pt-40">
+      <section className="dh-background-icons overflow-hidden px-4 pt-32 sm:px-8 lg:pt-40">
         <div className="mx-auto max-w-7xl">
           <motion.h1
             className="mb-7 mt-2 text-center font-cherry text-h1"

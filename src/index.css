@@ -98,14 +98,6 @@
     font-family: 'Cherry Bomb One', cursive;
     font-weight: 400;
   }
-  /* Faint education and science doodles on the charcoal canvas. Applied
-     to charcoal sections only (Section tone="ink", page heroes, footer);
-     raised panels and colour bands stay plain. */
-  .doodle-bg {
-    background-image: url("./assets/doodles.svg");
-    background-size: 400px 400px;
-    background-repeat: repeat;
-  }
   .text-shadow {
     text-shadow: 0 2px 8px rgba(0,0,0,0.4);
   }

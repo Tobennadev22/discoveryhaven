@@ -63,7 +63,7 @@ export default function ThankYou() {
   const name = course?.name || "your course";
 
   return (
-    <div className="doodle-bg flex min-h-screen flex-col bg-ink text-white">
+    <div className="dh-background-icons flex min-h-screen flex-col bg-ink text-white">
       <Seo title="Thank you" description="Discovery Haven enrolment confirmation." />
       <header className="px-6 py-4">
         <Link to="/" className="inline-flex items-center gap-2">
